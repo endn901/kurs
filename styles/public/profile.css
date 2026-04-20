@@ -1,0 +1,9 @@
+/*
+  Profile page entry point.
+*/
+
+@import url("./partials/03-commerce-shell.css");
+@import url("./partials/04-layout-refinements.css");
+@import url("./partials/05-ui-system.css");
+@import url("./partials/07-header-system.css");
+@import url("./partials/10-control-polish.css");

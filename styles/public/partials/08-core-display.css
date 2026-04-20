@@ -1,0 +1,14 @@
+/* shared icon/review presentation */
+.review-stars{
+  gap: 5px;
+  color: #c9a96e !important;
+}
+
+.review-stars .is-filled{
+  color: #c9a96e;
+}
+
+.review-stars .is-empty{
+  color: rgba(201, 169, 110, 0.28) !important;
+  opacity: 1;
+}

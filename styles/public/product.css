@@ -1,0 +1,11 @@
+/*
+  Product page entry point.
+*/
+
+@import url("./partials/03-commerce-shell.css?v=20260415-product-gallery-fit");
+@import url("./partials/04-layout-refinements.css");
+@import url("./partials/05-ui-system.css");
+@import url("./partials/06-reviews-system.css");
+@import url("./partials/07-header-system.css");
+@import url("./partials/08-core-display.css");
+@import url("./partials/10-control-polish.css");

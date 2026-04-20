@@ -1,0 +1,79 @@
+﻿/* React-like homepage motion */
+.react-hero-shell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.react-hero-shell::before {
+  content: '';
+  position: absolute;
+  inset: 10% 12%;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, rgba(212,175,55,0.06), transparent);
+  filter: blur(48px);
+  transform: scale(.78);
+  pointer-events: none;
+}
+.react-hero-image {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 24px 28px rgba(0,0,0,.14));
+  transition: transform .6s ease, filter .6s ease;
+}
+.react-hero-image:hover { transform: scale(1.03) rotate(1deg); }
+.reveal {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 30px), 0) scale(var(--reveal-scale, 1));
+  transition: opacity var(--reveal-duration, .8s) cubic-bezier(.22,1,.36,1), transform var(--reveal-duration, .8s) cubic-bezier(.22,1,.36,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-anim="up"] { --reveal-y: var(--reveal-distance, 30px); }
+.reveal[data-anim="left"] { --reveal-x: calc(var(--reveal-distance, 30px) * -1); --reveal-y: 0px; }
+.reveal[data-anim="right"] { --reveal-x: var(--reveal-distance, 30px); --reveal-y: 0px; }
+.reveal[data-anim="scale"] { --reveal-y: 0px; --reveal-scale: .9; }
+.reveal.is-visible { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+.reveal-instant { animation: fadeUp .8s cubic-bezier(.22,1,.36,1) both; }
+.reveal[data-motion-type="heading"],
+.reveal[data-motion-type="card"] {
+  --reveal-distance: 30px;
+  --reveal-duration: .8s;
+}
+.home-collection-section .product-card,
+.home-testimonials-section .bg-background,
+.home-features-section [data-anim] { backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .react-hero-image,
+  .react-hero-shell::before,
+  .reveal,
+  .reveal-instant { animation: none !important; transition: none !important; transform: none !important; }
+}
+
+
+/* remove remaining card outline/frame on home collection */
+.home-collection-section .product-grid { background: transparent !important; gap: 0 !important; }
+.home-collection-section .product-card,
+.home-collection-section .product-card:hover,
+.home-collection-section .product-card:active,
+.home-collection-section .product-card:focus,
+.home-collection-section .product-card:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-clip: padding-box;
+}
+.home-collection-section .product-card::before,
+.home-collection-section .product-card::after,
+.home-collection-section .product-card__image::before,
+.home-collection-section .product-card__image::after { content: none !important; }
+.home-collection-section .product-card.lift-hover:hover,
+.home-collection-section .product-card.lift-hover { box-shadow: none !important; }
+.home-collection-section .product-card__image,
+.home-collection-section .product-card__img {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
